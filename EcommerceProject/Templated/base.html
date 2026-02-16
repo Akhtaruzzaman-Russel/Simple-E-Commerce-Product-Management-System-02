@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>E-Commerce System</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background: #f4f6f9;
+        }
+
+        header {
+            background: #2c3e50;
+            padding: 15px;
+            color: white;
+        }
+
+        header a {
+            color: white;
+            margin-right: 15px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        header a:hover {
+            text-decoration: underline;
+        }
+
+        .container {
+            width: 80%;
+            margin: 20px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0px 0px 10px rgba(0,0,0,0.1);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        table, th, td {
+            border: 1px solid #ddd;
+        }
+
+        th {
+            background: #34495e;
+            color: white;
+        }
+
+        th, td {
+            padding: 10px;
+            text-align: center;
+        }
+
+        button {
+            background: #27ae60;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #219150;
+        }
+
+        .btn-danger {
+            background: #e74c3c;
+        }
+
+        .btn-danger:hover {
+            background: #c0392b;
+        }
+
+        .card {
+            background: #fff;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+            box-shadow: 0 0 8px rgba(0,0,0,0.1);
+        }
+
+        img {
+            border-radius: 5px;
+        }
+
+        .message {
+            padding: 10px;
+            background: #d4edda;
+            color: #155724;
+            margin-bottom: 15px;
+            border-radius: 5px;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 8px;
+            margin: 8px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        label {
+            font-weight: bold;
+        }
+
+    </style>
+</head>
+<body>
+
+<header>
+    <span>Welcome {{ request.user.full_name }} ({{ request.user.role }})</span>
+    <br><br>
+
+    <a href="{% url 'dashboard' %}">Dashboard</a>
+    <a href="{% url 'product_list' %}">Products</a>
+
+    {% if request.user.role == "Seller" %}
+        <a href="{% url 'seller_products' %}">My Products</a>
+        <a href="{% url 'product_orders' %}">Orders</a>
+    {% endif %}
+
+    {% if request.user.role == "Customer" %}
+        <a href="{% url 'my_orders' %}">My Orders</a>
+    {% endif %}
+
+    {% if request.user.role == "Admin" %}
+        <a href="{% url 'category_list' %}">Categories</a>
+    {% endif %}
+
+    <a href="{% url 'logout' %}">Logout</a>
+</header>
+
+<div class="container">
+
+    {% for message in messages %}
+        <div class="message">{{ message }}</div>
+    {% endfor %}
+
+    {% block content %}{% endblock %}
+
+</div>
+
+</body>
+</html>

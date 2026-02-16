@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="card">
+    <h2>Order: {{ product.product_name }}</h2>
+    <p><strong>Price:</strong> {{ product.price }}</p>
+    <p><strong>Available Stock:</strong> {{ product.stock_quantity }}</p>
+
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Place Order</button>
+    </form>
+</div>
+
+{% endblock %}

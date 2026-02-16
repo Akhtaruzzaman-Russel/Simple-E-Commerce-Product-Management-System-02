@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2>Login</h2>
+
+<div class="card">
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>Username:</label>
+        <input type="text" name="UserName" required 
+               style="width:100%; padding:8px; margin:8px 0;">
+
+        <label>Password:</label>
+        <input type="password" name="Password" required 
+               style="width:100%; padding:8px; margin:8px 0;">
+
+        <br>
+        <button type="submit">Login</button>
+    </form>
+
+    <br>
+    <p>Don't have an account? 
+        <a href="{% url 'registerPage' %}">Register here</a>
+    </p>
+</div>
+
+{% endblock %}

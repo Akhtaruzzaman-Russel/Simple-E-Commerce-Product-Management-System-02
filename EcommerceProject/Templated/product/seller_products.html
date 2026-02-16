@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2>My Products</h2>
+
+<a href="{% url 'create_product' %}">
+    <button>Add New Product</button>
+</a>
+
+<br><br>
+
+<table>
+    <tr>
+        <th>Name</th>
+        <th>Image</th>
+        <th>Price</th>
+        <th>Stock</th>
+        <th>Action</th>
+    </tr>
+
+    {% for product in products %}
+    <tr>
+        <td>{{ product.product_name }}</td>
+        <td><img src="{{ product.product_image.url }}" width="70"></td>
+        <td>{{ product.price }}</td>
+        <td>{{ product.stock_quantity }}</td>
+        <td>
+            <a href="{% url 'edit_product' product.id %}">
+                <button>Edit</button>
+            </a>
+            <a href="{% url 'delete_product' product.id %}">
+                <button class="btn-danger">Delete</button>
+            </a>
+        </td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="5">No Products Found</td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock %}

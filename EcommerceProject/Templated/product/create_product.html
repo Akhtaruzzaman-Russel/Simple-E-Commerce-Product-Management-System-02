@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2>{% if form.instance.pk %}Edit Product{% else %}Create Product{% endif %}</h2>
+
+<div class="card">
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        
+        {{ form.as_p }}
+        
+        <button type="submit">
+            {% if form.instance.pk %}Update Product{% else %}Create Product{% endif %}
+        </button>
+    </form>
+</div>
+
+{% endblock %}

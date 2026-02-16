@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2>Product Orders</h2>
+
+<table>
+    <tr>
+        <th>Customer</th>
+        <th>Product</th>
+        <th>Quantity</th>
+        <th>Total Price</th>
+        <th>Status</th>
+        <th>Change Status</th>
+    </tr>
+
+    {% for order in orders %}
+    <tr>
+        <td>{{ order.customer.full_name }}</td>
+        <td>{{ order.product.product_name }}</td>
+        <td>{{ order.quantity }}</td>
+        <td>{{ order.total_price }}</td>
+        <td>{{ order.order_status }}</td>
+        <td>
+            <form method="POST" action="{% url 'change_order_status' order.id %}">
+                {% csrf_token %}
+                <select name="status">
+                    <option value="Confirmed">Confirm</option>
+                    <option value="Cancelled">Cancel</option>
+                </select>
+                <button type="submit">Update</button>
+            </form>
+        </td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="6">No Orders Found</td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock %}

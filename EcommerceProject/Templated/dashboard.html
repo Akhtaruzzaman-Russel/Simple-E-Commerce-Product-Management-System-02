@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2>Dashboard</h2>
+
+{% if request.user.role == "Seller" %}
+
+<div class="card">
+    <h3>Total Products</h3>
+    <p>{{ total_products }}</p>
+</div>
+
+<div class="card">
+    <h3>Total Orders</h3>
+    <p>{{ total_orders }}</p>
+</div>
+
+<div class="card">
+    <h3>Total Revenue</h3>
+    <p>{{ total_revenue }}</p>
+</div>
+
+{% else %}
+
+<div class="card">
+    <h3>Welcome to the E-Commerce System 🎉</h3>
+    <p>Select options from the navigation bar to continue.</p>
+</div>
+
+{% endif %}
+
+{% endblock %}

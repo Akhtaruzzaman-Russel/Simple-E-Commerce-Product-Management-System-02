@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2>Register</h2>
+
+<div class="card">
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>Full Name:</label>
+        <input type="text" name="FullName" required 
+               style="width:100%; padding:8px; margin:8px 0;">
+
+        <label>Username:</label>
+        <input type="text" name="UserName" required 
+               style="width:100%; padding:8px; margin:8px 0;">
+
+        <label>Email:</label>
+        <input type="email" name="Email" required 
+               style="width:100%; padding:8px; margin:8px 0;">
+
+        <label>Password:</label>
+        <input type="password" name="Password" required 
+               style="width:100%; padding:8px; margin:8px 0;">
+
+        <label>Confirm Password:</label>
+        <input type="password" name="ConfirmPassword" required 
+               style="width:100%; padding:8px; margin:8px 0;">
+
+        <label>Role:</label>
+        <select name="UserType" required 
+                style="width:100%; padding:8px; margin:8px 0;">
+            <option value="">Select Role</option>
+            <option value="Admin">Admin</option>
+            <option value="Seller">Seller</option>
+            <option value="Customer">Customer</option>
+        </select>
+
+        <br>
+        <button type="submit">Register</button>
+    </form>
+
+    <br>
+    <p>Already have an account? 
+        <a href="{% url 'loginPage' %}">Login here</a>
+    </p>
+</div>
+
+{% endblock %}
